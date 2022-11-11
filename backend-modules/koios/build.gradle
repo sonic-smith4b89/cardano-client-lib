@@ -9,7 +9,7 @@ repositories {
 }
 
 dependencies {
-    compile project(':')
+    compile project(':cardano-client-core')
     compile project(':cardano-client-backend')
 
     compile ('io.github.cardano-community:koios-java-client:1.15.2')
