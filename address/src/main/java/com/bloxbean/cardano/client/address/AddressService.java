@@ -20,6 +20,11 @@ import static com.bloxbean.cardano.client.address.util.AddressEncoderDecoderUtil
 import static com.bloxbean.cardano.client.crypto.Blake2bUtil.blake2bHash224;
 
 @Slf4j
+/**
+ * @deprecated
+ * <p>This class will be removed in future release. Use {@link AddressProvider} instead</p>
+ */
+@Deprecated(since = "0.4.3", forRemoval = true)
 public class AddressService {
 
     private static AddressService instance;
