@@ -19,6 +19,7 @@ public class KupoUtxo {
     private int outputIndex;
     private String address;
     private KupoValue value;
-    private String dataHash;
+    private String datumHash;
     private String scriptHash;
+    private String datumType;
 }
