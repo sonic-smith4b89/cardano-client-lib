@@ -9,9 +9,7 @@ import java.util.List;
 /**
  * Implement this interface to provide transaction submission capability.
  */
-public interface TransactionProcessor {
+public interface TransactionProcessor extends TransactionEvaluator {
 
     Result<String> submitTransaction(byte[] cborData) throws ApiException;
-
-    Result<List<EvaluationResult>> evaluateTx(byte[] cborData) throws ApiException;
 }
