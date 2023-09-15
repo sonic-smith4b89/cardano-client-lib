@@ -28,23 +28,23 @@ class ScriptServiceIT extends BaseITTest {
 
     @Test
     void getDatumValue() throws Exception {
-        String txnHash = "f6e8eb483f0341a8b16afce3b957eb5de1aee47376671ae29de733b11856ce0b";
+        String txnHash = "5571e2c3549f15934a38382d1318707a86751fb70827f4cbd29b104480f1be9b";
         Result<ScriptDatum> result = scriptService.getScriptDatum(txnHash);
 
         System.out.println(JsonUtil.getPrettyJson(result.getValue()));
         assertNotNull(result.getValue());
         assertNotNull(result.getValue().getJsonValue());
-        assertThat(result.getValue().getJsonValue().get("constructor").asText()).isEqualTo("2");
+        assertThat(result.getValue().getJsonValue().get("constructor").asText()).isEqualTo("0");
     }
 
     @Test
     void getDatumValueCbor() throws Exception {
-        String txnHash = "f6e8eb483f0341a8b16afce3b957eb5de1aee47376671ae29de733b11856ce0b";
+        String txnHash = "5571e2c3549f15934a38382d1318707a86751fb70827f4cbd29b104480f1be9b";
         Result<ScriptDatumCbor> result = scriptService.getScriptDatumCbor(txnHash);
 
         System.out.println(JsonUtil.getPrettyJson(result.getValue()));
         assertNotNull(result.getValue());
-        assertThat(result.getValue().getCbor()).isEqualTo("d87b9fd8799fd8799f581c485f9797958e527bb1046050f02c725d4b0559a9675d8f58efa3a77dffd8799fd8799fd8799f581c0e8c0cd8fd4584e06d31e8b87745625c49057443fd084fc484162b10ffffffffff");
+        assertThat(result.getValue().getCbor()).isEqualTo("d8799fd8799f1b0000018451a0b730ffd8799f581c6d5ae98f7a285bcc156014c2760f559c88fe018e8968d793b3c85123d8799f581c7cccd22047e148cb02832f2080312212d34d95052a6c7c68bfa27a99ffffd87a80d8799f581cfe2db459fc343fde5ef766a3e15dc6d7c89f99bc9d226938276ec75340ffff");
     }
 
     @Test
